@@ -16,3 +16,6 @@ Acceso oculto con diez toques en el título y clave de prueba `admi1234`. Esa cl
 La migración `catalog_physical_featured_gallery_themes` añade a `catalog_products` los campos `catalog_type`, `featured`, `image_urls` (JSONB, máximo cinco por aplicación), `long_description` y `physical_details`, y crea `catalog_settings` con RLS. Se probó la lectura pública del esquema; no se probó todavía ninguna carga real de fotos o escritura admin.
 
 El login productivo sigue requiriendo finalizar la confirmación de la cuenta administradora en Supabase. El acceso de demo no sustituye esa seguridad ni protege datos. Las escrituras productivas, el bucket y sincronización del panel solo deben usarse después de validar Auth y RLS de punta a punta.
+
+
+Actualización móvil: acciones del panel en botones anchos apilados en pantallas pequeñas. La apariencia (claro/oscuro) se elige por separado del tema de color.
