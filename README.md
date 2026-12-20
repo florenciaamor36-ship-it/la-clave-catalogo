@@ -1,19 +1,22 @@
 # Tienda SSH — catálogo web y gestión privada
 
-Catálogo adaptable alojado en GitHub Pages, con datos del catálogo almacenados en un proyecto Supabase separado. No utiliza VPS y no modifica la web principal.
+Catálogo adaptable alojado en GitHub Pages con Supabase en un proyecto separado. No usa VPS ni modifica la tienda actual.
 
-## Funciones en la web pública
-- 18 servicios, precios facilitados por el dueño, duración, categorías y logos identificativos.
-- Búsqueda, filtros y consulta por WhatsApp.
-- Los productos publicados se leen de Supabase; hay un fallback local si la API no responde.
+## Vidriera pública
+- 18 servicios y precios dados por el dueño.
+- Búsqueda, filtros, fichas con duración/detalle e imágenes de marca.
+- Los botones preparan consultas por WhatsApp; disponibilidad y condiciones se confirman antes del pago.
 
-## Panel privado preparado (autenticación pendiente)
-- Edición/publicación de productos.
-- Registro manual, estado y seguimiento de consultas.
-- Tablas `catalog_products` y `catalog_leads` con RLS; los visitantes solo pueden leer productos publicados, y no pueden leer consultas. Las modificaciones privadas están limitadas por política al correo propietario `florenciaamor36@gmail.com`.
-- **Bloqueo actual:** el proyecto Supabase responde `otp_disabled` para el login por email. No se pudo cambiar la configuración de Auth con los permisos disponibles. El panel informa el bloqueo y todavía no se debe considerar operativo; hace falta habilitar autenticación por email en la configuración del proyecto y luego probar un inicio de sesión completo.
+## Panel preparado
+- Añadir/editar servicios, precio, categoría, duración, descripción y orden.
+- Cargar una foto JPG/PNG/WebP (máx. 5 MB) por ficha. La lectura de las fotos es pública para mostrarlas en el catálogo; la carga/edición/borrado del bucket queda restringida por RLS al usuario autenticado cuyo email coincide con la cuenta propietaria.
+- Registrar consultas manuales y seguir su estado, con datos privados limitados por RLS al propietario.
+- El listado público de productos solo devuelve elementos publicados.
 
-No hay carrito, cobro integrado, importación de conversaciones ni seguimiento automático de WhatsApp. Las consultas se registran manualmente en el panel cuando el acceso esté habilitado. No pongas contraseñas de servicios ni datos personales en el catálogo público. Precios/disponibilidad deben confirmarse.
+## Bloqueo conocido
+El proyecto Supabase responde `otp_disabled` al pedir login por email. No se pudo habilitar la configuración Auth con los permisos disponibles. El panel está implementado, pero todavía no se debe considerar operativo ni registrar clientes hasta habilitar Auth y probar un ingreso real.
 
-## Marcas y logos
-Logos identificativos embebidos localmente. La mayoría de iconos proviene de Simple Icons; consultar `https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md`. CapCut, ViX, Disney+ y Flow provienen de Wikimedia Commons: `https://commons.wikimedia.org/wiki/File:Capcut-icon.svg`, `https://commons.wikimedia.org/wiki/File:ViX_Logo.svg`, `https://commons.wikimedia.org/wiki/File:Disney%2B_Original_Logo.svg` y `https://commons.wikimedia.org/wiki/File:Flow_logo_2021.svg`. No implica afiliación. Max y ChatGPT aparecen como texto, no como logotipos.
+No hay carrito, cobro, importación de mensajes ni seguimiento automático desde WhatsApp. No cargues contraseñas de plataformas ni datos privados en la tienda pública.
+
+## Logos
+Los logos identifican las marcas, no implican afiliación. La mayoría de SVG proviene de Simple Icons (`https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md`); CapCut, ViX, Disney+ y Flow se basan en archivos de Wikimedia Commons, enlazados en el historial del repo. Max y ChatGPT se muestran como texto.
