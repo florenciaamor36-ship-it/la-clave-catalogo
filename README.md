@@ -1,22 +1,20 @@
-# Tienda SSH — catálogo web y gestión privada
+# Tienda SSH — catálogo y panel
 
-Catálogo adaptable alojado en GitHub Pages con Supabase en un proyecto separado. No usa VPS ni modifica la tienda actual.
+Catálogo adaptativo en GitHub Pages, conectado a un proyecto Supabase separado. Sin VPS y sin modificar la tienda principal.
 
-## Vidriera pública
-- 18 servicios y precios dados por el dueño.
-- Búsqueda, filtros, fichas con duración/detalle e imágenes de marca.
-- Los botones preparan consultas por WhatsApp; disponibilidad y condiciones se confirman antes del pago.
+## Catálogo público
+- 18 servicios indicados por el dueño; búsqueda, categorías, orden y carrito de consultas por WhatsApp.
+- El panel se abre tocando diez veces seguidas el título del catálogo.
 
-## Panel preparado
-- Añadir/editar servicios, precio, categoría, duración, descripción y orden.
-- Cargar una foto JPG/PNG/WebP (máx. 5 MB) por ficha. La lectura de las fotos es pública para mostrarlas en el catálogo; la carga/edición/borrado del bucket queda restringida por RLS al usuario autenticado cuyo email coincide con la cuenta propietaria.
-- Registrar consultas manuales y seguir su estado, con datos privados limitados por RLS al propietario.
-- El listado público de productos solo devuelve elementos publicados.
+## Demo temporal
+- Contraseña de demo: `admi1234`, deliberadamente incorporada al código para probar la interfaz y las funciones visuales. **No es un secreto y no sirve para proteger datos**: cualquiera puede inspeccionar el JS público.
+- La demo guarda altas/ediciones/fotos en localStorage del navegador donde se abrió. No las sincroniza con Supabase ni con otros dispositivos, y no edita el catálogo publicado para visitantes.
+- Modo demo oculta deliberadamente el tab de consultas privadas y no accede a leads. La carga de fotos se convierte a JPEG en el navegador y se almacena localmente. No usar datos reales de clientes ni secretos.
+- Para salir de demo, usar “Salir”; el navegador conservará productos de demo hasta borrar sus datos locales.
 
-## Bloqueo conocido
-El proyecto Supabase responde `otp_disabled` al pedir login por email. No se pudo habilitar la configuración Auth con los permisos disponibles. El panel está implementado, pero todavía no se debe considerar operativo ni registrar clientes hasta habilitar Auth y probar un ingreso real.
+## Producción (todavía no operativa)
+- Existe un flujo de acceso Supabase Auth por contraseña con sesión firmada y las escrituras están pensadas para seguir protegidas por RLS. No poner contraseña en el código o almacenar una clave compartida allí.
+- El intento anterior de crear la cuenta administradora quedó pendiente de confirmación por email; por eso la autenticación real aún no está probada. Las escrituras reales y leads permanecen protegidos.
+- El bucket de fotos muestra públicamente las imágenes necesarias para el catálogo; escritura únicamente por sesión autenticada autorizada.
 
-No hay carrito, cobro, importación de mensajes ni seguimiento automático desde WhatsApp. No cargues contraseñas de plataformas ni datos privados en la tienda pública.
-
-## Logos
-Los logos identifican las marcas, no implican afiliación. La mayoría de SVG proviene de Simple Icons (`https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md`); CapCut, ViX, Disney+ y Flow se basan en archivos de Wikimedia Commons, enlazados en el historial del repo. Max y ChatGPT se muestran como texto.
+El catálogo no cobra pagos ni sincroniza pedidos o conversaciones de WhatsApp.
